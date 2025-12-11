@@ -70,6 +70,10 @@ const Portfolio = () => {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Mock Data for Projects
   const projects = [
     {
@@ -161,7 +165,10 @@ const Portfolio = () => {
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-900/90 backdrop-blur-md shadow-lg border-b border-slate-800 py-3' : 'bg-transparent py-5'}`}>
         <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
-          <div className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent hover:scale-105 transition-transform cursor-pointer">
+          <div 
+            onClick={scrollToTop}
+            className="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent hover:scale-105 transition-transform cursor-pointer"
+          >
             Christian Orozco
           </div>
           <div className="hidden md:flex space-x-8 text-sm font-medium">
